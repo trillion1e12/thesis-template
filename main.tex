@@ -54,6 +54,7 @@
 % \usepackage{algorithm2e}
 \usepackage{algorithm}
 \usepackage{algorithmic}
+\usepackage{lipsum}
 \renewcommand{\algorithmicrequire}{\textbf{Input:}}
 \renewcommand{\algorithmicensure}{\textbf{Output:}}
 
@@ -234,11 +235,11 @@
 % \includepdf[pages=-]{instructor-signature/task.pdf}
 % \includepdf[pages=-]{instructor-signature/Dong.pdf}
 \setcounter{page}{1}
-\include{authenticity-declaration/main.tex}
+\include{loi-cam-doan/main}
 
-\include{acknowledgement/main.tex}
+\include{loi-cam-on/main}
 
-\include{abstraction/main.tex}
+\include{tom-tat/main}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \tableofcontents
@@ -251,11 +252,13 @@
 \pagenumbering{arabic}
 \setcounter{page}{1}
 \thesislayout
-\include{introduction/main}
-\include{theoretical-background/main}
-\include{related-work/main}
-\include{experiements/main}
-\include{future-plan/main}
+% \include{introduction/main}
+% \include{theoretical-background/main}
+% \include{related-work/main}
+% \include{experiements/main}
+% \include{future-plan/main}
+\include{gioi-thieu/main}
+\include{ket-luan/main}
 % \include{system-design/main.tex}
 % \newpage
 % \newpage
@@ -266,5 +269,5 @@
 \addcontentsline{toc}{chapter}{Tài liệu tham khảo}
 \printbibliography[title=Tài liệu tham khảo]
 
-\include{appendix/main}
+\include{phu-luc/main}
 \end{document}

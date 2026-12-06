@@ -1,0 +1,78 @@
+\chapter{Giới thiệu}
+
+abc \cite{4700287}
+
+\section{Section}
+
+Ảnh
+
+% You can render pdf as image too
+\begin{figure}[hbt]
+    \centering
+    \includegraphics[width=0.6\textwidth]{image/hcmut.png}
+    \caption{Overall of KEALLM architecture}
+    \label{fig:keallm_arch}
+\end{figure}
+
+Bảng
+
+\begin{table}[hbt]
+    \centering
+    \caption{Results on KEALLM, RAG and KG-RAG}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \textbf{Model name} & \textbf{FB15K-237QA} & \textbf{MetaQA}   \\
+        \hline
+        Llama-2             & $0.5242$             & $0.3225$          \\
+        \hline
+        Llama-2 RAG         & $0.6159$             & $0.5181$          \\
+        \hline
+        Llama-2 KG-RAG      & $0.6534$             & $0.512$           \\
+        \hline
+        KEALLM-SFT          & $\mathbf{0.6934}$    & $0.557$           \\
+        \hline
+        KEALLM-DPO          & $0.2341$             & $0.485$           \\
+        \hline
+        KEALLM-SFT-DPO      & $0.6824$             & $\mathbf{0.5883}$ \\
+        \hline
+    \end{tabular}
+
+    \label{tab:rag}
+\end{table}
+
+Công thức 1
+
+\begin{align*}
+    x_k = \text{\texttt{[CLS]}} e_i \text{\texttt{[SEP}]} r_j \text{\texttt{[SEP]}} \text{\texttt{[MASK]}} \text{\texttt{[SEP]}}
+\end{align*}
+
+Công thức 2
+
+\begin{align}
+    p(e_k|x_k) = p(\text{\texttt{[MASK]}} = e_k|x_k;\Phi)
+\end{align}
+
+Thuật toán
+
+\begin{algorithm}[hbt]
+\caption{Knowledge graph embedding training}\label{alg:kge}
+\begin{algorithmic}[1]
+\REQUIRE Knowledge graph $G = (E, R, T)$, where $E$ is the set of entities, $R$ is the set of relations, and $T$ is the set of triples.
+\REQUIRE Pre-trained language model $\Phi$, e.g., BERT.
+\REQUIRE Learning rate $\alpha$, batch size $B$, number of epochs $N$.
+\ENSURE Trained model parameters $\Phi$.
+
+\STATE Initialize $\Phi$ with pre-trained weights.
+\STATE Expand the vocabulary of $\Phi$ with unique entities in $E$.
+\FOR{$epoch = 1$ to $N$}
+    \FOR{each batch of triples $(e_i, r_j, e_k) \in T$ of size $B$}
+        \STATE Construct input sequence $x_k = \text{\texttt{[CLS]}} e_i \text{\texttt{[SEP}]} r_j \text{\texttt{[SEP]}} \text{\texttt{[MASK]}} \text{\texttt{[SEP]}}$.
+        \STATE Obtain probability distribution $p(e|x_k) = p(\text{\texttt{[MASK]}} = e|x_k;\Phi)$ for all entities $e \in E$
+        \STATE Calculate the loss $\mathcal{L}_{kn} = - \mathbb{E}_{(x_k,e_k) \sim \mathcal{D}_{kg}}\log{p(\text{\texttt{[MASK]}} = e_k|x_k;\Phi)}$
+        \STATE Update model parameters $\Phi$ using a gradient descent optimizer with learning rate $\alpha$ and the loss $\mathcal{L}_{kn}$: $\Phi \leftarrow \Phi - \alpha \nabla_\Phi\mathcal{L}$
+    \ENDFOR
+\ENDFOR
+
+\RETURN $\Phi$
+\end{algorithmic}
+\end{algorithm}
